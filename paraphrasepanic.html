@@ -1,7 +1,225 @@
 <!DOCTYPE html>
 <html lang="en">
 
-  <head>
+<head>
 
-    <meta charset="UTF-8">
-  </head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Paraphrase Panic ✍️</title>
+
+<link rel="stylesheet" href="corpse-style.css">
+
+</head>
+
+
+<body>
+
+
+<header class="site-header">
+
+    <!-- CLUB LOGO -->
+    <img
+        src="https://i.imgur.com/nVopjPV.png"
+        alt="UFV Literature Club Logo"
+        class="club-logo"
+    >
+
+    <h1>✍️ Paraphrase Panic</h1>
+
+    <p>
+        How many ways can you say the same thing?
+    </p>
+
+</header>
+
+
+
+
+<main class="generator-page">
+
+<div class="paper-card">
+
+
+<a href="index.html" class="back-button">
+    ← Back to Prompt Hub
+</a>
+
+
+
+<!-- =====================
+     SETUP SCREEN
+===================== -->
+
+<section id="setup-screen">
+
+    <h2>Game Setup</h2>
+
+    <p>
+        Get ready to rewrite, reword, and rethink!
+    </p>
+
+
+    <label>Number of Writers:</label>
+
+    <input
+        type="number"
+        id="writer-count"
+        min="2"
+        max="50"
+        value="6"
+    >
+
+
+    <button onclick="startGame()">
+        ✍️ Start Game
+    </button>
+
+</section>
+
+
+
+
+<!-- =====================
+     FIRST WRITER SCREEN
+===================== -->
+
+<section id="first-writer-screen" class="hidden">
+
+    <h2>📝 The Original Paragraph</h2>
+
+    <p>
+        You're the first writer! Create a paragraph for everyone else to paraphrase.
+    </p>
+
+
+    <label>Write your paragraph:</label>
+
+    <textarea
+        id="original-input"
+        placeholder="Write a couple of sentences..."
+    ></textarea>
+
+
+    <button onclick="submitOriginal()">
+        Next Writer →
+    </button>
+
+</section>
+
+
+
+
+<!-- =====================
+     PASS DEVICE SCREEN
+===================== -->
+
+<section id="pass-screen" class="hidden">
+
+    <h2>📱 Pass the Device</h2>
+
+    <p>
+        Hand the device to the next writer.
+    </p>
+
+    <p class="warning">
+        🚫 No peeking at previous versions!
+    </p>
+
+    <button onclick="readyWriter()">
+        I'm Ready ✍️
+    </button>
+
+</section>
+
+
+
+
+<!-- =====================
+     WRITING SCREEN
+===================== -->
+
+<section id="writing-screen" class="hidden">
+
+    <h2 id="writer-number">
+        Writer 2
+    </h2>
+
+
+    <p>
+        Rewrite the paragraph below using your own words.
+    </p>
+
+
+    <!-- THE PREVIOUS WRITER'S VERSION -->
+
+    <div class="story-info">
+
+        <p><strong>Paragraph to paraphrase:</strong></p>
+
+        <p id="previous-version"></p>
+
+    </div>
+
+
+
+    <label>Your paraphrase:</label>
+
+    <textarea
+        id="paraphrase-input"
+        placeholder="Rewrite the paragraph in your own words..."
+    ></textarea>
+
+
+    <button id="submit-button" onclick="submitParaphrase()">
+        Next Writer →
+    </button>
+
+</section>
+
+
+
+
+<!-- =====================
+     REVEAL SCREEN
+===================== -->
+
+<section id="reveal-screen" class="hidden">
+
+    <h2>✨ The Paraphrase Timeline ✨</h2>
+
+    <p>
+        See how the original paragraph transformed with every writer!
+    </p>
+
+
+    <div id="timeline"></div>
+
+
+    <button onclick="resetGame()">
+        🔄 Play Again
+    </button>
+
+</section>
+
+
+
+</div>
+
+</main>
+
+
+
+
+<footer>
+
+    UFV Literature Club Edition ✦
+
+</footer>
+
+
+
+<script src="paraphrase-panic.js"></script>
+
+</body>
+</html>
