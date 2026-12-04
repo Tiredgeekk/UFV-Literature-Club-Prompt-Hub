@@ -1,1 +1,314 @@
 
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Libre+Baskerville:wght@400;700&display=swap');
+
+
+/* =====================================
+   GENERAL PAGE STYLING
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #f4ead8;
+    color: #2b1d17;
+    font-family: "Libre Baskerville", serif;
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+
+/* Background texture */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(
+        rgba(70,45,30,.08) 1px,
+        transparent 1px
+    );
+    background-size: 8px 8px;
+    opacity: .35;
+    pointer-events: none;
+    z-index: -1;
+}
+
+
+/* =====================================
+   HEADER
+===================================== */
+
+.site-header {
+    text-align: center;
+    padding: 35px 20px 20px;
+}
+
+.club-logo {
+    width: 130px;
+    height: auto;
+    margin-bottom: 15px;
+}
+
+.site-header h1 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 3rem;
+    color: #3b1f2b;
+}
+
+.site-header p {
+    color: #6b2638;
+    font-style: italic;
+}
+
+
+/* =====================================
+   MAIN CONTAINER
+===================================== */
+
+.generator-page {
+    width: 90%;
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.paper-card {
+    background: #fff8e8;
+    border: 2px solid #b7b7b7;
+    border-radius: 15px;
+    padding: 35px;
+    box-shadow: 0 8px 20px rgba(0,0,0,.15);
+}
+
+
+/* =====================================
+   BACK BUTTON
+===================================== */
+
+.back-button {
+    display: inline-block;
+    text-decoration: none;
+    color: #6b2638;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    transition: .25s;
+}
+
+.back-button:hover {
+    color: #8c4054;
+    transform: translateX(-3px);
+}
+
+
+/* =====================================
+   HEADINGS
+===================================== */
+
+h2 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 2.3rem;
+    color: #5a1f33;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+h3 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 1.6rem;
+    color: #5a1f33;
+    margin-bottom: 12px;
+}
+
+section > p {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+
+/* =====================================
+   LABELS AND INPUTS
+===================================== */
+
+label {
+    display: block;
+    color: #6b2638;
+    font-weight: bold;
+    margin: 18px 0 8px;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 2px solid #b7b7b7;
+    font-family: inherit;
+    font-size: 1rem;
+    background: white;
+    color: #2b1d17;
+}
+
+textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: 2px solid #8c4054;
+    outline-offset: 2px;
+}
+
+
+/* =====================================
+   BUTTONS
+===================================== */
+
+button {
+    display: block;
+    margin: 20px auto;
+    background: #6b2638;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 14px 25px;
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: .25s;
+}
+
+button:hover {
+    background: #8c4054;
+    transform: translateY(-2px);
+}
+
+
+/* =====================================
+   STORY INFO
+===================================== */
+
+.story-info,
+.final-info {
+    background: #fcf8ef;
+    border-left: 4px solid #6b2638;
+    padding: 18px;
+    margin: 25px 0;
+    border-radius: 8px;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.story-info p,
+.final-info p {
+    margin: 8px 0;
+}
+
+.story-info strong,
+.final-info strong {
+    color: #6b2638;
+}
+
+
+/* =====================================
+   TIMELINE
+===================================== */
+
+#timeline {
+    margin-top: 25px;
+}
+
+#timeline .story-info {
+    margin-bottom: 20px;
+}
+
+.story-paragraph {
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+
+/* =====================================
+   WARNING TEXT
+===================================== */
+
+.warning {
+    color: #6b2638;
+    font-weight: bold;
+    font-size: 1.2rem;
+    text-align: center;
+}
+
+
+/* =====================================
+   SCREEN VISIBILITY
+===================================== */
+
+.hidden {
+    display: none !important;
+}
+
+
+/* =====================================
+   FOOTER
+===================================== */
+
+footer {
+    text-align: center;
+    margin-top: 40px;
+    padding: 20px;
+    color: #6f6265;
+    font-style: italic;
+}
+
+
+/* =====================================
+   ANIMATIONS
+===================================== */
+
+section {
+    animation: fadeIn .3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* =====================================
+   MOBILE RESPONSIVENESS
+===================================== */
+
+@media(max-width: 700px) {
+
+    .site-header h1 {
+        font-size: 2.2rem;
+    }
+
+    .paper-card {
+        padding: 25px;
+    }
+
+    .generator-page {
+        width: 95%;
+        padding: 10px;
+    }
+
+}
